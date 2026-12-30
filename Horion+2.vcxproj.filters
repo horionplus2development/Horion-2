@@ -1,0 +1,1440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Libraries">
+      <UniqueIdentifier>{4da417f6-c714-5480-909a-752908f0e6e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\ImGui">
+      <UniqueIdentifier>{6a2e1bed-482d-5603-8070-6830b75f9d7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\MinHook">
+      <UniqueIdentifier>{b376f189-4b32-514f-8c49-f53d6668d870}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\MinHook\Hde">
+      <UniqueIdentifier>{815e1ed4-c3df-5b9e-9d9b-90c42991f661}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{e25fdf9a-e54e-5571-a8f0-d1ecf6236d1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Commands">
+      <UniqueIdentifier>{20a95b7e-fd33-5b30-8817-b307d7aa8d50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Config">
+      <UniqueIdentifier>{f8bd48ab-04f2-5464-ba92-eefd009ee10a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Core">
+      <UniqueIdentifier>{73a25774-4378-5584-acee-7de4ae2daa51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Fonts">
+      <UniqueIdentifier>{ebf1b49f-0b5d-5070-8fba-3b05d809bcea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Hooks">
+      <UniqueIdentifier>{09783163-8d36-5861-ae37-3acf655ecfaf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Input">
+      <UniqueIdentifier>{c5a25cb0-7be1-5f5f-86e5-7939a59c1c04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Interface">
+      <UniqueIdentifier>{b25d2b45-02a5-5dba-a2ad-4002570c5f2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Math">
+      <UniqueIdentifier>{b87c304e-f0d9-5bf2-ae4e-69c7b318d96d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Memory">
+      <UniqueIdentifier>{093e49b6-c9a8-55b6-a661-5235149db326}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules">
+      <UniqueIdentifier>{613886cc-2b16-5236-a332-e2fb4f744039}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Client">
+      <UniqueIdentifier>{7ef3885e-4aee-5f8e-ac1c-276f39613b43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Combat">
+      <UniqueIdentifier>{bc94ae45-5665-5bf3-9b98-2ebd73251454}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Exploit">
+      <UniqueIdentifier>{cbfc46fb-f96b-5983-b6c0-e58e2dd66bf3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Misc">
+      <UniqueIdentifier>{63480cca-26ec-5d36-8050-8474b46a794f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Movement">
+      <UniqueIdentifier>{4aa746f3-fbcb-5a96-ab13-95bd4b8f674e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Player">
+      <UniqueIdentifier>{6fe6f875-22e2-58a5-a7d1-a15b383fe681}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\Render">
+      <UniqueIdentifier>{dfb53058-41c6-57b0-bb9a-01d9a3279382}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Modules\World">
+      <UniqueIdentifier>{8026fd2a-82d9-555e-80f4-e5de86c6e330}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Renderer">
+      <UniqueIdentifier>{e9ba5fc4-2419-5422-879b-f0b176bf7c81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sdk">
+      <UniqueIdentifier>{5dcfec2c-9357-514e-a50d-17ce54951bfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sdk\Actor">
+      <UniqueIdentifier>{2e0ae4c3-b49b-58ef-8869-32f959a97e49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sdk\Block">
+      <UniqueIdentifier>{63bee60e-2df1-5595-804a-30287a0aa906}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sdk\Game">
+      <UniqueIdentifier>{fe800dd8-d823-5181-86ac-cd9f052c6028}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sdk\Item">
+      <UniqueIdentifier>{7463321e-13ff-5009-81dd-90b7be72de00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sdk\Network">
+      <UniqueIdentifier>{fdaae275-c85a-5128-a99c-e34135eec190}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Settings">
+      <UniqueIdentifier>{2cee7e4b-1faa-5fe9-b3bf-cc9cf41f3e9f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Main.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\BindCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\Command.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\CommandManager.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\ConfigCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\EjectCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\FakePlayerCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\FriendCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\HclipCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\HelpCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\ModulesCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\PanicCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\PositionCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\SearchCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\SetCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\ToggleCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\UnbindCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\VclipCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Commands\VersionCommand.cpp">
+      <Filter>Source\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Config\ConfigFile.cpp">
+      <Filter>Source\Config</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\ActorRemover.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\BoatSteps.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Client.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\DataFolder.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\FakePlayers.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Friends.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\HoleBuilder.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Logger.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowChat.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowGrammar.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowMood.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowNames.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowRandom.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowSlang.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowSpeech.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowTokens.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\MeowWords.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\TotemPops.cpp">
+      <Filter>Source\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Fonts\FontLibrary.cpp">
+      <Filter>Source\Fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Fonts\PixelFont.cpp">
+      <Filter>Source\Fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\BlockHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\CameraHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\ChatHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\GameHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\GlideHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\HandHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\HookManager.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\InputHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\InterfaceHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\LoginHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\MiningHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\MovementHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\NetworkHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\PlayerHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\PresentHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Hooks\RenderHooks.cpp">
+      <Filter>Source\Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Input\KeyNames.cpp">
+      <Filter>Source\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Input\MovementKeys.cpp">
+      <Filter>Source\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Interface\CategoryPanel.cpp">
+      <Filter>Source\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Interface\ClickGuiScreen.cpp">
+      <Filter>Source\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Interface\ColorSquare.cpp">
+      <Filter>Source\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Interface\Pointer.cpp">
+      <Filter>Source\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Interface\Theme.cpp">
+      <Filter>Source\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Memory\CodePatch.cpp">
+      <Filter>Source\Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Memory\Components.cpp">
+      <Filter>Source\Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Memory\GameVersion.cpp">
+      <Filter>Source\Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Memory\Scanner.cpp">
+      <Filter>Source\Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Module.cpp">
+      <Filter>Source\Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\ModuleManager.cpp">
+      <Filter>Source\Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Client\ClickGui.cpp">
+      <Filter>Source\Modules\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Client\ClientTheme.cpp">
+      <Filter>Source\Modules\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AnchorAura.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AntiAntiCity.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AntiCity.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AntiPistonCrystal.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AntiTotem.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\Auto32k.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AutoCity.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\AutoHoleFiller.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\Burrow.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\CrystalAura.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\KillAura.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\PistonCrystal.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\Surround.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\WizardAutoCrystal.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Exploit\Bannering.cpp">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Exploit\Blink.cpp">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Exploit\KitSpoof.cpp">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Exploit\ThirtyTwoK.cpp">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Exploit\UwUKek.cpp">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\AntiLag.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\AutoKit.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\Chat.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\DeviceIdSpoofer.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\EditionFaker.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\Freecam.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\Meow.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\NameSpoofer.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\NoPacket.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\Offlog.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Misc\PopCounter.cpp">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\AirJump.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\AutoSneak.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\AutoSprint.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\ElytraFly.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\EntityControl.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\EntityFly.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\EntitySpeed.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\FastStop.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Fly.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Glide.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\HighJump.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\InventoryMove.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Jetpack.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\LongJump.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\NoClip.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\NoSlowDown.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Phase.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Speed.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Strafe.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\ToggleSneak.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Movement\Velocity.cpp">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\AntiCrystal.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\AntiImmobile.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\AutoTotem.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\AutoXp.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\BlockReach.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\ClickTp.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\Clip.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\FastEat.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\MidClick.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\NoSwing.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Player\Replenish.cpp">
+      <Filter>Source\Modules\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\ArrayList.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\BreakIndicators.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\ChatOffset.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\ChunkBorders.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\EatBob.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Esp.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\FluxSwing.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Fullbright.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\HoleEsp.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Hud.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Interface.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\ItemPhysics.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\NameTags.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\NoHurtcam.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\NoRender.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Notifications.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Search.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Swing.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\TimeChanger.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Tracers.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\ViewModel.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Watermark.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\Render\Welcome.cpp">
+      <Filter>Source\Modules\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\World\PacketMine.cpp">
+      <Filter>Source\Modules\World</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Modules\World\Scaffold.cpp">
+      <Filter>Source\Modules\World</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\Camera.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\CommandQueues.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\DamageBoxes.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\DirectX11Backend.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\DirectX12Backend.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\EntityView.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\GraphicsBackend.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\GraphicsProbe.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\InterfacePainter.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\Mcr.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\Overlay.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\Painter.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\ScreenScale.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Renderer\WorldBox.cpp">
+      <Filter>Source\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Actor\Abilities.cpp">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Actor\ActorList.cpp">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Actor\LocalPlayer.cpp">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Block\BlockPlacer.cpp">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Block\BlockRay.cpp">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Block\BlockSource.cpp">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Block\Exposure.cpp">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Game\GameFunctions.cpp">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Game\GameText.cpp">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\HeldSlot.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\ItemEnchants.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\ItemPainter.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\ItemTags.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\OwnedItemStack.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\SavedTags.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Item\ServerHand.cpp">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Network\InventoryAction.cpp">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sdk\Network\PlayerPackets.cpp">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Settings\Setting.cpp">
+      <Filter>Source\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\ImGui\Imgui.cpp">
+      <Filter>Libraries\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\ImGui\Imgui_draw.cpp">
+      <Filter>Libraries\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\ImGui\Imgui_impl_dx11.cpp">
+      <Filter>Libraries\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\ImGui\Imgui_impl_dx12.cpp">
+      <Filter>Libraries\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\ImGui\Imgui_tables.cpp">
+      <Filter>Libraries\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\ImGui\Imgui_widgets.cpp">
+      <Filter>Libraries\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\MinHook\Buffer.c">
+      <Filter>Libraries\MinHook</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\MinHook\Hook.c">
+      <Filter>Libraries\MinHook</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\MinHook\Trampoline.c">
+      <Filter>Libraries\MinHook</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\MinHook\Hde\Hde64.c">
+      <Filter>Libraries\MinHook\Hde</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Commands\BindCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\Command.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\CommandManager.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\ConfigCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\EjectCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\FakePlayerCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\FriendCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\HclipCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\HelpCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\ModulesCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\PanicCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\PositionCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\SearchCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\SetCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\ToggleCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\UnbindCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\VclipCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Commands\VersionCommand.h">
+      <Filter>Source\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Config\ConfigFile.h">
+      <Filter>Source\Config</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\ActorRemover.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\BoatSteps.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Client.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\CombatPause.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\DataFolder.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\FakePlayers.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Friends.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\GameThread.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\HoleBuilder.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Logger.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowChat.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowGrammar.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowMood.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowNames.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowRandom.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowSlang.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowSpeech.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowTokens.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MeowWords.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\MinedBlocks.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\PlayerTick.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Shared.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\TaskQueue.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\TotemPops.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Fonts\FontLibrary.h">
+      <Filter>Source\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Fonts\GoogleSans.h">
+      <Filter>Source\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Fonts\Mojangles.h">
+      <Filter>Source\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Fonts\PixelFont.h">
+      <Filter>Source\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\BlockHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\CameraHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\ChatHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\GameHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\GlideHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\HandHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\HookManager.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\InputHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\InterfaceHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\LoginHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\MiningHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\MovementHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\NetworkHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\PlayerHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\PresentHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Hooks\RenderHooks.h">
+      <Filter>Source\Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Input\InputState.h">
+      <Filter>Source\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Input\KeyNames.h">
+      <Filter>Source\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Input\MovementKeys.h">
+      <Filter>Source\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Interface\CategoryPanel.h">
+      <Filter>Source\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Interface\ClickGuiScreen.h">
+      <Filter>Source\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Interface\ColorSquare.h">
+      <Filter>Source\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Interface\Pointer.h">
+      <Filter>Source\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Interface\Theme.h">
+      <Filter>Source\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Math\Angle.h">
+      <Filter>Source\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Math\BoundingBox.h">
+      <Filter>Source\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Math\DamageMath.h">
+      <Filter>Source\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Math\Vector.h">
+      <Filter>Source\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\Access.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\CodePatch.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\Components.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\GameVersion.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\Offsets.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\Scanner.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\Signatures.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\Versioned.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Memory\VtableIndices.h">
+      <Filter>Source\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Module.h">
+      <Filter>Source\Modules</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\ModuleManager.h">
+      <Filter>Source\Modules</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Client\ClickGui.h">
+      <Filter>Source\Modules\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Client\ClientTheme.h">
+      <Filter>Source\Modules\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AnchorAura.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AntiAntiCity.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AntiCity.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AntiPistonCrystal.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AntiTotem.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\Auto32k.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AutoCity.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\AutoHoleFiller.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\Burrow.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\CrystalAura.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\KillAura.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\PistonCrystal.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\Surround.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\WizardAutoCrystal.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Exploit\Bannering.h">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Exploit\Blink.h">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Exploit\KitSpoof.h">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Exploit\ThirtyTwoK.h">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Exploit\UwUKek.h">
+      <Filter>Source\Modules\Exploit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\AntiLag.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\AutoKit.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\Chat.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\DeviceIdSpoofer.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\EditionFaker.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\Freecam.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\Meow.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\NameSpoofer.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\NoPacket.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\Offlog.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Misc\PopCounter.h">
+      <Filter>Source\Modules\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\AirJump.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\AutoSneak.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\AutoSprint.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\ElytraFly.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\EntityControl.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\EntityFly.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\EntitySpeed.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\FastStop.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Fly.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Glide.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\HighJump.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\InventoryMove.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Jetpack.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\LongJump.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\NoClip.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\NoSlowDown.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Phase.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Speed.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Strafe.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\ToggleSneak.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Movement\Velocity.h">
+      <Filter>Source\Modules\Movement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\AntiCrystal.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\AntiImmobile.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\AutoTotem.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\AutoXp.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\BlockReach.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\ClickTp.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\Clip.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\FastEat.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\MidClick.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\NoSwing.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Player\Replenish.h">
+      <Filter>Source\Modules\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\ArrayList.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\BreakIndicators.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\ChatOffset.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\ChunkBorders.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\EatBob.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Esp.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\FluxSwing.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Fullbright.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\HoleEsp.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Hud.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Interface.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\ItemPhysics.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\NameTags.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\NoHurtcam.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\NoRender.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Notifications.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Search.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Swing.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\TimeChanger.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Tracers.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\ViewModel.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Watermark.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Render\Welcome.h">
+      <Filter>Source\Modules\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\World\PacketMine.h">
+      <Filter>Source\Modules\World</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\World\Scaffold.h">
+      <Filter>Source\Modules\World</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\Camera.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\CommandQueues.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\DamageBoxes.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\DirectX11Backend.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\DirectX12Backend.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\EntityView.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\GraphicsBackend.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\GraphicsProbe.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\InterfacePainter.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\Mcr.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\Overlay.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\Painter.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\ScreenScale.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Renderer\WorldBox.h">
+      <Filter>Source\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Actor\Abilities.h">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Actor\Actor.h">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Actor\ActorList.h">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Actor\LocalPlayer.h">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Actor\MoveInput.h">
+      <Filter>Source\Sdk\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Block\Block.h">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Block\BlockPlacer.h">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Block\BlockRay.h">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Block\BlockSource.h">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Block\Exposure.h">
+      <Filter>Source\Sdk\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\CameraComponent.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\ClientInstance.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\GameFunctions.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\GameMode.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\GameString.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\GameText.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\HitResult.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\Level.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\LevelRenderer.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Game\PlayerList.h">
+      <Filter>Source\Sdk\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\CopiedItemStack.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\EmptyItemStack.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\HeldSlot.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\Item.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\ItemEnchants.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\ItemPainter.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\ItemStack.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\ItemTags.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\OpenContainer.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\OwnedItemStack.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\PlayerInventory.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\SavedTags.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Item\ServerHand.h">
+      <Filter>Source\Sdk\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Network\InventoryAction.h">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Network\OwnedPacket.h">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Network\Packet.h">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Network\PacketSender.h">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sdk\Network\PlayerPackets.h">
+      <Filter>Source\Sdk\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Settings\ColorSetting.h">
+      <Filter>Source\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Settings\Setting.h">
+      <Filter>Source\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imconfig.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imgui.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imgui_impl_dx11.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imgui_impl_dx12.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imgui_internal.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imstb_rectpack.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imstb_textedit.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\ImGui\Imstb_truetype.h">
+      <Filter>Libraries\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Buffer.h">
+      <Filter>Libraries\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\MinHook.h">
+      <Filter>Libraries\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Trampoline.h">
+      <Filter>Libraries\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Hde\Hde32.h">
+      <Filter>Libraries\MinHook\Hde</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Hde\Hde64.h">
+      <Filter>Libraries\MinHook\Hde</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Hde\Pstdint.h">
+      <Filter>Libraries\MinHook\Hde</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Hde\Table32.h">
+      <Filter>Libraries\MinHook\Hde</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\MinHook\Hde\Table64.h">
+      <Filter>Libraries\MinHook\Hde</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

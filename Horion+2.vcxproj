@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{5E0C7E4D-93B1-4C56-A6E2-71F4B08D2A92}</ProjectGuid>
+    <RootNamespace>Horion</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)Build\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Build\Objects\$(Configuration)\</IntDir>
+    <TargetName>Horion+2</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Sdk;$(ProjectDir)Source\Modules;$(ProjectDir)Libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>d3dcompiler.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Main.cpp" />
+    <ClCompile Include="Source\Commands\BindCommand.cpp" />
+    <ClCompile Include="Source\Commands\Command.cpp" />
+    <ClCompile Include="Source\Commands\CommandManager.cpp" />
+    <ClCompile Include="Source\Commands\ConfigCommand.cpp" />
+    <ClCompile Include="Source\Commands\EjectCommand.cpp" />
+    <ClCompile Include="Source\Commands\FakePlayerCommand.cpp" />
+    <ClCompile Include="Source\Commands\FriendCommand.cpp" />
+    <ClCompile Include="Source\Commands\HclipCommand.cpp" />
+    <ClCompile Include="Source\Commands\HelpCommand.cpp" />
+    <ClCompile Include="Source\Commands\ModulesCommand.cpp" />
+    <ClCompile Include="Source\Commands\PanicCommand.cpp" />
+    <ClCompile Include="Source\Commands\PositionCommand.cpp" />
+    <ClCompile Include="Source\Commands\SearchCommand.cpp" />
+    <ClCompile Include="Source\Commands\SetCommand.cpp" />
+    <ClCompile Include="Source\Commands\ToggleCommand.cpp" />
+    <ClCompile Include="Source\Commands\UnbindCommand.cpp" />
+    <ClCompile Include="Source\Commands\VclipCommand.cpp" />
+    <ClCompile Include="Source\Commands\VersionCommand.cpp" />
+    <ClCompile Include="Source\Config\ConfigFile.cpp" />
+    <ClCompile Include="Source\Core\ActorRemover.cpp" />
+    <ClCompile Include="Source\Core\BoatSteps.cpp" />
+    <ClCompile Include="Source\Core\Client.cpp" />
+    <ClCompile Include="Source\Core\DataFolder.cpp" />
+    <ClCompile Include="Source\Core\FakePlayers.cpp" />
+    <ClCompile Include="Source\Core\Friends.cpp" />
+    <ClCompile Include="Source\Core\HoleBuilder.cpp" />
+    <ClCompile Include="Source\Core\Logger.cpp" />
+    <ClCompile Include="Source\Core\MeowChat.cpp" />
+    <ClCompile Include="Source\Core\MeowGrammar.cpp" />
+    <ClCompile Include="Source\Core\MeowMood.cpp" />
+    <ClCompile Include="Source\Core\MeowNames.cpp" />
+    <ClCompile Include="Source\Core\MeowRandom.cpp" />
+    <ClCompile Include="Source\Core\MeowSlang.cpp" />
+    <ClCompile Include="Source\Core\MeowSpeech.cpp" />
+    <ClCompile Include="Source\Core\MeowTokens.cpp" />
+    <ClCompile Include="Source\Core\MeowWords.cpp" />
+    <ClCompile Include="Source\Core\TotemPops.cpp" />
+    <ClCompile Include="Source\Fonts\FontLibrary.cpp" />
+    <ClCompile Include="Source\Fonts\PixelFont.cpp" />
+    <ClCompile Include="Source\Hooks\BlockHooks.cpp" />
+    <ClCompile Include="Source\Hooks\CameraHooks.cpp" />
+    <ClCompile Include="Source\Hooks\ChatHooks.cpp" />
+    <ClCompile Include="Source\Hooks\GameHooks.cpp" />
+    <ClCompile Include="Source\Hooks\GlideHooks.cpp" />
+    <ClCompile Include="Source\Hooks\HandHooks.cpp" />
+    <ClCompile Include="Source\Hooks\HookManager.cpp" />
+    <ClCompile Include="Source\Hooks\InputHooks.cpp" />
+    <ClCompile Include="Source\Hooks\InterfaceHooks.cpp" />
+    <ClCompile Include="Source\Hooks\LoginHooks.cpp" />
+    <ClCompile Include="Source\Hooks\MiningHooks.cpp" />
+    <ClCompile Include="Source\Hooks\MovementHooks.cpp" />
+    <ClCompile Include="Source\Hooks\NetworkHooks.cpp" />
+    <ClCompile Include="Source\Hooks\PlayerHooks.cpp" />
+    <ClCompile Include="Source\Hooks\PresentHooks.cpp" />
+    <ClCompile Include="Source\Hooks\RenderHooks.cpp" />
+    <ClCompile Include="Source\Input\KeyNames.cpp" />
+    <ClCompile Include="Source\Input\MovementKeys.cpp" />
+    <ClCompile Include="Source\Interface\CategoryPanel.cpp" />
+    <ClCompile Include="Source\Interface\ClickGuiScreen.cpp" />
+    <ClCompile Include="Source\Interface\ColorSquare.cpp" />
+    <ClCompile Include="Source\Interface\Pointer.cpp" />
+    <ClCompile Include="Source\Interface\Theme.cpp" />
+    <ClCompile Include="Source\Memory\CodePatch.cpp" />
+    <ClCompile Include="Source\Memory\Components.cpp" />
+    <ClCompile Include="Source\Memory\GameVersion.cpp" />
+    <ClCompile Include="Source\Memory\Scanner.cpp" />
+    <ClCompile Include="Source\Modules\Module.cpp" />
+    <ClCompile Include="Source\Modules\ModuleManager.cpp" />
+    <ClCompile Include="Source\Modules\Client\ClickGui.cpp" />
+    <ClCompile Include="Source\Modules\Client\ClientTheme.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AnchorAura.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AntiAntiCity.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AntiCity.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AntiPistonCrystal.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AntiTotem.cpp" />
+    <ClCompile Include="Source\Modules\Combat\Auto32k.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AutoCity.cpp" />
+    <ClCompile Include="Source\Modules\Combat\AutoHoleFiller.cpp" />
+    <ClCompile Include="Source\Modules\Combat\Burrow.cpp" />
+    <ClCompile Include="Source\Modules\Combat\CrystalAura.cpp" />
+    <ClCompile Include="Source\Modules\Combat\KillAura.cpp" />
+    <ClCompile Include="Source\Modules\Combat\PistonCrystal.cpp" />
+    <ClCompile Include="Source\Modules\Combat\Surround.cpp" />
+    <ClCompile Include="Source\Modules\Combat\WizardAutoCrystal.cpp" />
+    <ClCompile Include="Source\Modules\Exploit\Bannering.cpp" />
+    <ClCompile Include="Source\Modules\Exploit\Blink.cpp" />
+    <ClCompile Include="Source\Modules\Exploit\KitSpoof.cpp" />
+    <ClCompile Include="Source\Modules\Exploit\ThirtyTwoK.cpp" />
+    <ClCompile Include="Source\Modules\Exploit\UwUKek.cpp" />
+    <ClCompile Include="Source\Modules\Misc\AntiLag.cpp" />
+    <ClCompile Include="Source\Modules\Misc\AutoKit.cpp" />
+    <ClCompile Include="Source\Modules\Misc\Chat.cpp" />
+    <ClCompile Include="Source\Modules\Misc\DeviceIdSpoofer.cpp" />
+    <ClCompile Include="Source\Modules\Misc\EditionFaker.cpp" />
+    <ClCompile Include="Source\Modules\Misc\Freecam.cpp" />
+    <ClCompile Include="Source\Modules\Misc\Meow.cpp" />
+    <ClCompile Include="Source\Modules\Misc\NameSpoofer.cpp" />
+    <ClCompile Include="Source\Modules\Misc\NoPacket.cpp" />
+    <ClCompile Include="Source\Modules\Misc\Offlog.cpp" />
+    <ClCompile Include="Source\Modules\Misc\PopCounter.cpp" />
+    <ClCompile Include="Source\Modules\Movement\AirJump.cpp" />
+    <ClCompile Include="Source\Modules\Movement\AutoSneak.cpp" />
+    <ClCompile Include="Source\Modules\Movement\AutoSprint.cpp" />
+    <ClCompile Include="Source\Modules\Movement\ElytraFly.cpp" />
+    <ClCompile Include="Source\Modules\Movement\EntityControl.cpp" />
+    <ClCompile Include="Source\Modules\Movement\EntityFly.cpp" />
+    <ClCompile Include="Source\Modules\Movement\EntitySpeed.cpp" />
+    <ClCompile Include="Source\Modules\Movement\FastStop.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Fly.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Glide.cpp" />
+    <ClCompile Include="Source\Modules\Movement\HighJump.cpp" />
+    <ClCompile Include="Source\Modules\Movement\InventoryMove.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Jetpack.cpp" />
+    <ClCompile Include="Source\Modules\Movement\LongJump.cpp" />
+    <ClCompile Include="Source\Modules\Movement\NoClip.cpp" />
+    <ClCompile Include="Source\Modules\Movement\NoSlowDown.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Phase.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Speed.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Strafe.cpp" />
+    <ClCompile Include="Source\Modules\Movement\ToggleSneak.cpp" />
+    <ClCompile Include="Source\Modules\Movement\Velocity.cpp" />
+    <ClCompile Include="Source\Modules\Player\AntiCrystal.cpp" />
+    <ClCompile Include="Source\Modules\Player\AntiImmobile.cpp" />
+    <ClCompile Include="Source\Modules\Player\AutoTotem.cpp" />
+    <ClCompile Include="Source\Modules\Player\AutoXp.cpp" />
+    <ClCompile Include="Source\Modules\Player\BlockReach.cpp" />
+    <ClCompile Include="Source\Modules\Player\ClickTp.cpp" />
+    <ClCompile Include="Source\Modules\Player\Clip.cpp" />
+    <ClCompile Include="Source\Modules\Player\FastEat.cpp" />
+    <ClCompile Include="Source\Modules\Player\MidClick.cpp" />
+    <ClCompile Include="Source\Modules\Player\NoSwing.cpp" />
+    <ClCompile Include="Source\Modules\Player\Replenish.cpp" />
+    <ClCompile Include="Source\Modules\Render\ArrayList.cpp" />
+    <ClCompile Include="Source\Modules\Render\BreakIndicators.cpp" />
+    <ClCompile Include="Source\Modules\Render\ChatOffset.cpp" />
+    <ClCompile Include="Source\Modules\Render\ChunkBorders.cpp" />
+    <ClCompile Include="Source\Modules\Render\EatBob.cpp" />
+    <ClCompile Include="Source\Modules\Render\Esp.cpp" />
+    <ClCompile Include="Source\Modules\Render\FluxSwing.cpp" />
+    <ClCompile Include="Source\Modules\Render\Fullbright.cpp" />
+    <ClCompile Include="Source\Modules\Render\HoleEsp.cpp" />
+    <ClCompile Include="Source\Modules\Render\Hud.cpp" />
+    <ClCompile Include="Source\Modules\Render\Interface.cpp" />
+    <ClCompile Include="Source\Modules\Render\ItemPhysics.cpp" />
+    <ClCompile Include="Source\Modules\Render\NameTags.cpp" />
+    <ClCompile Include="Source\Modules\Render\NoHurtcam.cpp" />
+    <ClCompile Include="Source\Modules\Render\NoRender.cpp" />
+    <ClCompile Include="Source\Modules\Render\Notifications.cpp" />
+    <ClCompile Include="Source\Modules\Render\Search.cpp" />
+    <ClCompile Include="Source\Modules\Render\Swing.cpp" />
+    <ClCompile Include="Source\Modules\Render\TimeChanger.cpp" />
+    <ClCompile Include="Source\Modules\Render\Tracers.cpp" />
+    <ClCompile Include="Source\Modules\Render\ViewModel.cpp" />
+    <ClCompile Include="Source\Modules\Render\Watermark.cpp" />
+    <ClCompile Include="Source\Modules\Render\Welcome.cpp" />
+    <ClCompile Include="Source\Modules\World\PacketMine.cpp" />
+    <ClCompile Include="Source\Modules\World\Scaffold.cpp" />
+    <ClCompile Include="Source\Renderer\Camera.cpp" />
+    <ClCompile Include="Source\Renderer\CommandQueues.cpp" />
+    <ClCompile Include="Source\Renderer\DamageBoxes.cpp" />
+    <ClCompile Include="Source\Renderer\DirectX11Backend.cpp" />
+    <ClCompile Include="Source\Renderer\DirectX12Backend.cpp" />
+    <ClCompile Include="Source\Renderer\EntityView.cpp" />
+    <ClCompile Include="Source\Renderer\GraphicsBackend.cpp" />
+    <ClCompile Include="Source\Renderer\GraphicsProbe.cpp" />
+    <ClCompile Include="Source\Renderer\InterfacePainter.cpp" />
+    <ClCompile Include="Source\Renderer\Mcr.cpp" />
+    <ClCompile Include="Source\Renderer\Overlay.cpp" />
+    <ClCompile Include="Source\Renderer\Painter.cpp" />
+    <ClCompile Include="Source\Renderer\ScreenScale.cpp" />
+    <ClCompile Include="Source\Renderer\WorldBox.cpp" />
+    <ClCompile Include="Source\Sdk\Actor\Abilities.cpp" />
+    <ClCompile Include="Source\Sdk\Actor\ActorList.cpp" />
+    <ClCompile Include="Source\Sdk\Actor\LocalPlayer.cpp" />
+    <ClCompile Include="Source\Sdk\Block\BlockPlacer.cpp" />
+    <ClCompile Include="Source\Sdk\Block\BlockRay.cpp" />
+    <ClCompile Include="Source\Sdk\Block\BlockSource.cpp" />
+    <ClCompile Include="Source\Sdk\Block\Exposure.cpp" />
+    <ClCompile Include="Source\Sdk\Game\GameFunctions.cpp" />
+    <ClCompile Include="Source\Sdk\Game\GameText.cpp" />
+    <ClCompile Include="Source\Sdk\Item\HeldSlot.cpp" />
+    <ClCompile Include="Source\Sdk\Item\ItemEnchants.cpp" />
+    <ClCompile Include="Source\Sdk\Item\ItemPainter.cpp" />
+    <ClCompile Include="Source\Sdk\Item\ItemTags.cpp" />
+    <ClCompile Include="Source\Sdk\Item\OwnedItemStack.cpp" />
+    <ClCompile Include="Source\Sdk\Item\SavedTags.cpp" />
+    <ClCompile Include="Source\Sdk\Item\ServerHand.cpp" />
+    <ClCompile Include="Source\Sdk\Network\InventoryAction.cpp" />
+    <ClCompile Include="Source\Sdk\Network\PlayerPackets.cpp" />
+    <ClCompile Include="Source\Settings\Setting.cpp" />
+    <ClCompile Include="Libraries\ImGui\Imgui.cpp" />
+    <ClCompile Include="Libraries\ImGui\Imgui_draw.cpp" />
+    <ClCompile Include="Libraries\ImGui\Imgui_impl_dx11.cpp" />
+    <ClCompile Include="Libraries\ImGui\Imgui_impl_dx12.cpp" />
+    <ClCompile Include="Libraries\ImGui\Imgui_tables.cpp" />
+    <ClCompile Include="Libraries\ImGui\Imgui_widgets.cpp" />
+    <ClCompile Include="Libraries\MinHook\Buffer.c" />
+    <ClCompile Include="Libraries\MinHook\Hook.c" />
+    <ClCompile Include="Libraries\MinHook\Trampoline.c" />
+    <ClCompile Include="Libraries\MinHook\Hde\Hde64.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Commands\BindCommand.h" />
+    <ClInclude Include="Source\Commands\Command.h" />
+    <ClInclude Include="Source\Commands\CommandManager.h" />
+    <ClInclude Include="Source\Commands\ConfigCommand.h" />
+    <ClInclude Include="Source\Commands\EjectCommand.h" />
+    <ClInclude Include="Source\Commands\FakePlayerCommand.h" />
+    <ClInclude Include="Source\Commands\FriendCommand.h" />
+    <ClInclude Include="Source\Commands\HclipCommand.h" />
+    <ClInclude Include="Source\Commands\HelpCommand.h" />
+    <ClInclude Include="Source\Commands\ModulesCommand.h" />
+    <ClInclude Include="Source\Commands\PanicCommand.h" />
+    <ClInclude Include="Source\Commands\PositionCommand.h" />
+    <ClInclude Include="Source\Commands\SearchCommand.h" />
+    <ClInclude Include="Source\Commands\SetCommand.h" />
+    <ClInclude Include="Source\Commands\ToggleCommand.h" />
+    <ClInclude Include="Source\Commands\UnbindCommand.h" />
+    <ClInclude Include="Source\Commands\VclipCommand.h" />
+    <ClInclude Include="Source\Commands\VersionCommand.h" />
+    <ClInclude Include="Source\Config\ConfigFile.h" />
+    <ClInclude Include="Source\Core\ActorRemover.h" />
+    <ClInclude Include="Source\Core\BoatSteps.h" />
+    <ClInclude Include="Source\Core\Client.h" />
+    <ClInclude Include="Source\Core\CombatPause.h" />
+    <ClInclude Include="Source\Core\DataFolder.h" />
+    <ClInclude Include="Source\Core\FakePlayers.h" />
+    <ClInclude Include="Source\Core\Friends.h" />
+    <ClInclude Include="Source\Core\GameThread.h" />
+    <ClInclude Include="Source\Core\HoleBuilder.h" />
+    <ClInclude Include="Source\Core\Logger.h" />
+    <ClInclude Include="Source\Core\MeowChat.h" />
+    <ClInclude Include="Source\Core\MeowGrammar.h" />
+    <ClInclude Include="Source\Core\MeowMood.h" />
+    <ClInclude Include="Source\Core\MeowNames.h" />
+    <ClInclude Include="Source\Core\MeowRandom.h" />
+    <ClInclude Include="Source\Core\MeowSlang.h" />
+    <ClInclude Include="Source\Core\MeowSpeech.h" />
+    <ClInclude Include="Source\Core\MeowTokens.h" />
+    <ClInclude Include="Source\Core\MeowWords.h" />
+    <ClInclude Include="Source\Core\MinedBlocks.h" />
+    <ClInclude Include="Source\Core\PlayerTick.h" />
+    <ClInclude Include="Source\Core\Shared.h" />
+    <ClInclude Include="Source\Core\TaskQueue.h" />
+    <ClInclude Include="Source\Core\TotemPops.h" />
+    <ClInclude Include="Source\Fonts\FontLibrary.h" />
+    <ClInclude Include="Source\Fonts\GoogleSans.h" />
+    <ClInclude Include="Source\Fonts\Mojangles.h" />
+    <ClInclude Include="Source\Fonts\PixelFont.h" />
+    <ClInclude Include="Source\Hooks\BlockHooks.h" />
+    <ClInclude Include="Source\Hooks\CameraHooks.h" />
+    <ClInclude Include="Source\Hooks\ChatHooks.h" />
+    <ClInclude Include="Source\Hooks\GameHooks.h" />
+    <ClInclude Include="Source\Hooks\GlideHooks.h" />
+    <ClInclude Include="Source\Hooks\HandHooks.h" />
+    <ClInclude Include="Source\Hooks\HookManager.h" />
+    <ClInclude Include="Source\Hooks\InputHooks.h" />
+    <ClInclude Include="Source\Hooks\InterfaceHooks.h" />
+    <ClInclude Include="Source\Hooks\LoginHooks.h" />
+    <ClInclude Include="Source\Hooks\MiningHooks.h" />
+    <ClInclude Include="Source\Hooks\MovementHooks.h" />
+    <ClInclude Include="Source\Hooks\NetworkHooks.h" />
+    <ClInclude Include="Source\Hooks\PlayerHooks.h" />
+    <ClInclude Include="Source\Hooks\PresentHooks.h" />
+    <ClInclude Include="Source\Hooks\RenderHooks.h" />
+    <ClInclude Include="Source\Input\InputState.h" />
+    <ClInclude Include="Source\Input\KeyNames.h" />
+    <ClInclude Include="Source\Input\MovementKeys.h" />
+    <ClInclude Include="Source\Interface\CategoryPanel.h" />
+    <ClInclude Include="Source\Interface\ClickGuiScreen.h" />
+    <ClInclude Include="Source\Interface\ColorSquare.h" />
+    <ClInclude Include="Source\Interface\Pointer.h" />
+    <ClInclude Include="Source\Interface\Theme.h" />
+    <ClInclude Include="Source\Math\Angle.h" />
+    <ClInclude Include="Source\Math\BoundingBox.h" />
+    <ClInclude Include="Source\Math\DamageMath.h" />
+    <ClInclude Include="Source\Math\Vector.h" />
+    <ClInclude Include="Source\Memory\Access.h" />
+    <ClInclude Include="Source\Memory\CodePatch.h" />
+    <ClInclude Include="Source\Memory\Components.h" />
+    <ClInclude Include="Source\Memory\GameVersion.h" />
+    <ClInclude Include="Source\Memory\Offsets.h" />
+    <ClInclude Include="Source\Memory\Scanner.h" />
+    <ClInclude Include="Source\Memory\Signatures.h" />
+    <ClInclude Include="Source\Memory\Versioned.h" />
+    <ClInclude Include="Source\Memory\VtableIndices.h" />
+    <ClInclude Include="Source\Modules\Module.h" />
+    <ClInclude Include="Source\Modules\ModuleManager.h" />
+    <ClInclude Include="Source\Modules\Client\ClickGui.h" />
+    <ClInclude Include="Source\Modules\Client\ClientTheme.h" />
+    <ClInclude Include="Source\Modules\Combat\AnchorAura.h" />
+    <ClInclude Include="Source\Modules\Combat\AntiAntiCity.h" />
+    <ClInclude Include="Source\Modules\Combat\AntiCity.h" />
+    <ClInclude Include="Source\Modules\Combat\AntiPistonCrystal.h" />
+    <ClInclude Include="Source\Modules\Combat\AntiTotem.h" />
+    <ClInclude Include="Source\Modules\Combat\Auto32k.h" />
+    <ClInclude Include="Source\Modules\Combat\AutoCity.h" />
+    <ClInclude Include="Source\Modules\Combat\AutoHoleFiller.h" />
+    <ClInclude Include="Source\Modules\Combat\Burrow.h" />
+    <ClInclude Include="Source\Modules\Combat\CrystalAura.h" />
+    <ClInclude Include="Source\Modules\Combat\KillAura.h" />
+    <ClInclude Include="Source\Modules\Combat\PistonCrystal.h" />
+    <ClInclude Include="Source\Modules\Combat\Surround.h" />
+    <ClInclude Include="Source\Modules\Combat\WizardAutoCrystal.h" />
+    <ClInclude Include="Source\Modules\Exploit\Bannering.h" />
+    <ClInclude Include="Source\Modules\Exploit\Blink.h" />
+    <ClInclude Include="Source\Modules\Exploit\KitSpoof.h" />
+    <ClInclude Include="Source\Modules\Exploit\ThirtyTwoK.h" />
+    <ClInclude Include="Source\Modules\Exploit\UwUKek.h" />
+    <ClInclude Include="Source\Modules\Misc\AntiLag.h" />
+    <ClInclude Include="Source\Modules\Misc\AutoKit.h" />
+    <ClInclude Include="Source\Modules\Misc\Chat.h" />
+    <ClInclude Include="Source\Modules\Misc\DeviceIdSpoofer.h" />
+    <ClInclude Include="Source\Modules\Misc\EditionFaker.h" />
+    <ClInclude Include="Source\Modules\Misc\Freecam.h" />
+    <ClInclude Include="Source\Modules\Misc\Meow.h" />
+    <ClInclude Include="Source\Modules\Misc\NameSpoofer.h" />
+    <ClInclude Include="Source\Modules\Misc\NoPacket.h" />
+    <ClInclude Include="Source\Modules\Misc\Offlog.h" />
+    <ClInclude Include="Source\Modules\Misc\PopCounter.h" />
+    <ClInclude Include="Source\Modules\Movement\AirJump.h" />
+    <ClInclude Include="Source\Modules\Movement\AutoSneak.h" />
+    <ClInclude Include="Source\Modules\Movement\AutoSprint.h" />
+    <ClInclude Include="Source\Modules\Movement\ElytraFly.h" />
+    <ClInclude Include="Source\Modules\Movement\EntityControl.h" />
+    <ClInclude Include="Source\Modules\Movement\EntityFly.h" />
+    <ClInclude Include="Source\Modules\Movement\EntitySpeed.h" />
+    <ClInclude Include="Source\Modules\Movement\FastStop.h" />
+    <ClInclude Include="Source\Modules\Movement\Fly.h" />
+    <ClInclude Include="Source\Modules\Movement\Glide.h" />
+    <ClInclude Include="Source\Modules\Movement\HighJump.h" />
+    <ClInclude Include="Source\Modules\Movement\InventoryMove.h" />
+    <ClInclude Include="Source\Modules\Movement\Jetpack.h" />
+    <ClInclude Include="Source\Modules\Movement\LongJump.h" />
+    <ClInclude Include="Source\Modules\Movement\NoClip.h" />
+    <ClInclude Include="Source\Modules\Movement\NoSlowDown.h" />
+    <ClInclude Include="Source\Modules\Movement\Phase.h" />
+    <ClInclude Include="Source\Modules\Movement\Speed.h" />
+    <ClInclude Include="Source\Modules\Movement\Strafe.h" />
+    <ClInclude Include="Source\Modules\Movement\ToggleSneak.h" />
+    <ClInclude Include="Source\Modules\Movement\Velocity.h" />
+    <ClInclude Include="Source\Modules\Player\AntiCrystal.h" />
+    <ClInclude Include="Source\Modules\Player\AntiImmobile.h" />
+    <ClInclude Include="Source\Modules\Player\AutoTotem.h" />
+    <ClInclude Include="Source\Modules\Player\AutoXp.h" />
+    <ClInclude Include="Source\Modules\Player\BlockReach.h" />
+    <ClInclude Include="Source\Modules\Player\ClickTp.h" />
+    <ClInclude Include="Source\Modules\Player\Clip.h" />
+    <ClInclude Include="Source\Modules\Player\FastEat.h" />
+    <ClInclude Include="Source\Modules\Player\MidClick.h" />
+    <ClInclude Include="Source\Modules\Player\NoSwing.h" />
+    <ClInclude Include="Source\Modules\Player\Replenish.h" />
+    <ClInclude Include="Source\Modules\Render\ArrayList.h" />
+    <ClInclude Include="Source\Modules\Render\BreakIndicators.h" />
+    <ClInclude Include="Source\Modules\Render\ChatOffset.h" />
+    <ClInclude Include="Source\Modules\Render\ChunkBorders.h" />
+    <ClInclude Include="Source\Modules\Render\EatBob.h" />
+    <ClInclude Include="Source\Modules\Render\Esp.h" />
+    <ClInclude Include="Source\Modules\Render\FluxSwing.h" />
+    <ClInclude Include="Source\Modules\Render\Fullbright.h" />
+    <ClInclude Include="Source\Modules\Render\HoleEsp.h" />
+    <ClInclude Include="Source\Modules\Render\Hud.h" />
+    <ClInclude Include="Source\Modules\Render\Interface.h" />
+    <ClInclude Include="Source\Modules\Render\ItemPhysics.h" />
+    <ClInclude Include="Source\Modules\Render\NameTags.h" />
+    <ClInclude Include="Source\Modules\Render\NoHurtcam.h" />
+    <ClInclude Include="Source\Modules\Render\NoRender.h" />
+    <ClInclude Include="Source\Modules\Render\Notifications.h" />
+    <ClInclude Include="Source\Modules\Render\Search.h" />
+    <ClInclude Include="Source\Modules\Render\Swing.h" />
+    <ClInclude Include="Source\Modules\Render\TimeChanger.h" />
+    <ClInclude Include="Source\Modules\Render\Tracers.h" />
+    <ClInclude Include="Source\Modules\Render\ViewModel.h" />
+    <ClInclude Include="Source\Modules\Render\Watermark.h" />
+    <ClInclude Include="Source\Modules\Render\Welcome.h" />
+    <ClInclude Include="Source\Modules\World\PacketMine.h" />
+    <ClInclude Include="Source\Modules\World\Scaffold.h" />
+    <ClInclude Include="Source\Renderer\Camera.h" />
+    <ClInclude Include="Source\Renderer\CommandQueues.h" />
+    <ClInclude Include="Source\Renderer\DamageBoxes.h" />
+    <ClInclude Include="Source\Renderer\DirectX11Backend.h" />
+    <ClInclude Include="Source\Renderer\DirectX12Backend.h" />
+    <ClInclude Include="Source\Renderer\EntityView.h" />
+    <ClInclude Include="Source\Renderer\GraphicsBackend.h" />
+    <ClInclude Include="Source\Renderer\GraphicsProbe.h" />
+    <ClInclude Include="Source\Renderer\InterfacePainter.h" />
+    <ClInclude Include="Source\Renderer\Mcr.h" />
+    <ClInclude Include="Source\Renderer\Overlay.h" />
+    <ClInclude Include="Source\Renderer\Painter.h" />
+    <ClInclude Include="Source\Renderer\ScreenScale.h" />
+    <ClInclude Include="Source\Renderer\WorldBox.h" />
+    <ClInclude Include="Source\Sdk\Actor\Abilities.h" />
+    <ClInclude Include="Source\Sdk\Actor\Actor.h" />
+    <ClInclude Include="Source\Sdk\Actor\ActorList.h" />
+    <ClInclude Include="Source\Sdk\Actor\LocalPlayer.h" />
+    <ClInclude Include="Source\Sdk\Actor\MoveInput.h" />
+    <ClInclude Include="Source\Sdk\Block\Block.h" />
+    <ClInclude Include="Source\Sdk\Block\BlockPlacer.h" />
+    <ClInclude Include="Source\Sdk\Block\BlockRay.h" />
+    <ClInclude Include="Source\Sdk\Block\BlockSource.h" />
+    <ClInclude Include="Source\Sdk\Block\Exposure.h" />
+    <ClInclude Include="Source\Sdk\Game\CameraComponent.h" />
+    <ClInclude Include="Source\Sdk\Game\ClientInstance.h" />
+    <ClInclude Include="Source\Sdk\Game\GameFunctions.h" />
+    <ClInclude Include="Source\Sdk\Game\GameMode.h" />
+    <ClInclude Include="Source\Sdk\Game\GameString.h" />
+    <ClInclude Include="Source\Sdk\Game\GameText.h" />
+    <ClInclude Include="Source\Sdk\Game\HitResult.h" />
+    <ClInclude Include="Source\Sdk\Game\Level.h" />
+    <ClInclude Include="Source\Sdk\Game\LevelRenderer.h" />
+    <ClInclude Include="Source\Sdk\Game\PlayerList.h" />
+    <ClInclude Include="Source\Sdk\Item\CopiedItemStack.h" />
+    <ClInclude Include="Source\Sdk\Item\EmptyItemStack.h" />
+    <ClInclude Include="Source\Sdk\Item\HeldSlot.h" />
+    <ClInclude Include="Source\Sdk\Item\Item.h" />
+    <ClInclude Include="Source\Sdk\Item\ItemEnchants.h" />
+    <ClInclude Include="Source\Sdk\Item\ItemPainter.h" />
+    <ClInclude Include="Source\Sdk\Item\ItemStack.h" />
+    <ClInclude Include="Source\Sdk\Item\ItemTags.h" />
+    <ClInclude Include="Source\Sdk\Item\OpenContainer.h" />
+    <ClInclude Include="Source\Sdk\Item\OwnedItemStack.h" />
+    <ClInclude Include="Source\Sdk\Item\PlayerInventory.h" />
+    <ClInclude Include="Source\Sdk\Item\SavedTags.h" />
+    <ClInclude Include="Source\Sdk\Item\ServerHand.h" />
+    <ClInclude Include="Source\Sdk\Network\InventoryAction.h" />
+    <ClInclude Include="Source\Sdk\Network\OwnedPacket.h" />
+    <ClInclude Include="Source\Sdk\Network\Packet.h" />
+    <ClInclude Include="Source\Sdk\Network\PacketSender.h" />
+    <ClInclude Include="Source\Sdk\Network\PlayerPackets.h" />
+    <ClInclude Include="Source\Settings\ColorSetting.h" />
+    <ClInclude Include="Source\Settings\Setting.h" />
+    <ClInclude Include="Libraries\ImGui\Imconfig.h" />
+    <ClInclude Include="Libraries\ImGui\Imgui.h" />
+    <ClInclude Include="Libraries\ImGui\Imgui_impl_dx11.h" />
+    <ClInclude Include="Libraries\ImGui\Imgui_impl_dx12.h" />
+    <ClInclude Include="Libraries\ImGui\Imgui_internal.h" />
+    <ClInclude Include="Libraries\ImGui\Imstb_rectpack.h" />
+    <ClInclude Include="Libraries\ImGui\Imstb_textedit.h" />
+    <ClInclude Include="Libraries\ImGui\Imstb_truetype.h" />
+    <ClInclude Include="Libraries\MinHook\Buffer.h" />
+    <ClInclude Include="Libraries\MinHook\MinHook.h" />
+    <ClInclude Include="Libraries\MinHook\Trampoline.h" />
+    <ClInclude Include="Libraries\MinHook\Hde\Hde32.h" />
+    <ClInclude Include="Libraries\MinHook\Hde\Hde64.h" />
+    <ClInclude Include="Libraries\MinHook\Hde\Pstdint.h" />
+    <ClInclude Include="Libraries\MinHook\Hde\Table32.h" />
+    <ClInclude Include="Libraries\MinHook\Hde\Table64.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
