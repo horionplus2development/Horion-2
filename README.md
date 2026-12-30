@@ -38,3 +38,5 @@ The DLL ends up in `Build/Release/Horion+2.dll`.
 ## Disclaimer
 
 Not affiliated with Mojang or Microsoft. Use it at your own risk, and only on servers that allow it.
+
+https://discord.gg/UW7wm57y9
