@@ -14,6 +14,7 @@
 #include <Combat/KillAura.h>
 #include <Combat/PistonCrystal.h>
 #include <Combat/Surround.h>
+#include <Combat/Switcher.h>
 #include <Combat/WizardAutoCrystal.h>
 #include <Core/Logger.h>
 #include <Exploit/Bannering.h>
@@ -111,6 +112,7 @@ void ModuleManager::initialize() {
     modules.push_back(std::make_unique<AntiTotem>());
     modules.push_back(std::make_unique<PistonCrystal>());
     modules.push_back(std::make_unique<Surround>());
+    modules.push_back(std::make_unique<Switcher>());
     modules.push_back(std::make_unique<WizardAutoCrystal>());
     modules.push_back(std::make_unique<AirJump>());
     modules.push_back(std::make_unique<AutoSneak>());

@@ -67,11 +67,12 @@ void GameHooks::tick(LocalPlayer* player) {
     TotemPops::tick(player);
     ModuleManager::dispatch(&Module::onPriorityTick, player);
     ModuleManager::dispatch(&Module::onTick, player);
-    if (!CombatPause::advance()) {
+    CombatPause::advance();
+    {
         HeldSlot held(player);
-        ModuleManager::dispatch(&Module::onAttack, player, held);
-        ModuleManager::dispatch(&Module::onBreakCrystals, player, held);
-        ModuleManager::dispatch(&Module::onPlace, player, held);
+        if (!CombatPause::isActive(CombatPause::Attack)) ModuleManager::dispatch(&Module::onAttack, player, held);
+        if (!CombatPause::isActive(CombatPause::Break)) ModuleManager::dispatch(&Module::onBreakCrystals, player, held);
+        if (!CombatPause::isActive(CombatPause::Place)) ModuleManager::dispatch(&Module::onPlace, player, held);
     }
     ServerHand::tick(player);
 }

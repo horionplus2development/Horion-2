@@ -14,10 +14,12 @@ public:
     void onInputSent(LocalPlayer* player) override;
     void onStartMining(GameMode& gameMode, const BlockPos& position, uint8_t face, bool& cancel) override;
     void onStopMining(const BlockPos& position, bool& cancel) override;
-    void onInteract() override;
+    void onInteract(CombatPause::Phase phase) override;
 
     std::optional<BlockPos> getTarget() const;
+    std::optional<int> getTicksLeft() const;
     bool canMine(LocalPlayer* player, const BlockPos& position) const;
+    void pauseCombat(int ticks) const;
 
 private:
     static constexpr int RestartDelayTicks = 3;
@@ -75,6 +77,9 @@ private:
     void breakRepeatedly(LocalPlayer* player, int times);
     void awaitConfirmation();
     void onBroken();
+    void pauseAfterBreak(const BlockPos& position) const;
+    void interrupt();
+    bool stopsOn(CombatPause::Phase phase) const;
     bool pauseWhileEating(LocalPlayer* player);
     bool advancePending(LocalPlayer* player);
     void restartLater(const Target& restarted);
@@ -88,6 +93,10 @@ private:
 
     SliderSetting* speed;
     SliderSetting* range;
+    ToggleSetting* eatStop;
+    ToggleSetting* placeStop;
+    ToggleSetting* breakStop;
+    ToggleSetting* attackStop;
     ColorSetting* startColor;
     ColorSetting* endColor;
     SliderSetting* fill;
@@ -97,6 +106,7 @@ private:
     std::optional<Target> heldWhileEating;
     uint32_t targetRuntimeId = 0;
     float progress = 0.0f;
+    float progressPerTick = 0.0f;
     bool eating = false;
     bool dormant = false;
     bool stoppingOldTarget = false;

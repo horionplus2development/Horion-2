@@ -76,7 +76,10 @@ void PistonCrystal::onBreakCrystals(LocalPlayer* player, HeldSlot&) {
     }
 }
 
-void PistonCrystal::onPlace(LocalPlayer*, HeldSlot&) { armed = action; }
+void PistonCrystal::onPlace(LocalPlayer*, HeldSlot&) {
+    const bool mustWait = action == Action::Break && CombatPause::isActive(CombatPause::Break);
+    armed = mustWait ? Action::None : action;
+}
 
 void PistonCrystal::onSendPacket(Packet& packet, bool&) {
     auto* input = armed != Action::None && self && plan ? packet.as<PlayerAuthInputPacket>() : nullptr;
@@ -591,7 +594,7 @@ void PistonCrystal::placeAll(LocalPlayer* player, BlockSource* region) {
     }
     startStage(Stage::Pushing);
     if (isBreakDue() && facesCrystal(*plan)) breakPredicted(player);
-    ModuleManager::dispatch(&Module::onInteract);
+    ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
 }
 
 void PistonCrystal::placeClear(LocalPlayer* player, BlockSource* region) {
@@ -602,7 +605,7 @@ void PistonCrystal::placeClear(LocalPlayer* player, BlockSource* region) {
     ++clears;
     startStage(Stage::Clearing);
     breakPredicted(player);
-    ModuleManager::dispatch(&Module::onInteract);
+    ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
 }
 
 void PistonCrystal::startStage(Stage wanted) {

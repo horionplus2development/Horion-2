@@ -67,7 +67,7 @@ void AnchorAura::onPlace(LocalPlayer* player, HeldSlot& held) {
     if (renders->value) damageBoxes.show(placement->position, placement->damage);
     ticksUntilPlace = static_cast<int>(delay->value);
     setStatus(switchMode->current());
-    ModuleManager::dispatch(&Module::onInteract);
+    ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
 }
 
 int AnchorAura::findDetonator(const PlayerInventory& inventory, const HeldSlot& held, int anchorSlot) {

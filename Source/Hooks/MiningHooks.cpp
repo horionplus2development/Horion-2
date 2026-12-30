@@ -21,19 +21,29 @@ void MiningHooks::stopDestroyDetour(GameMode* gameMode, const BlockPos* position
 
 bool MiningHooks::buildBlockDetour(GameMode* gameMode, const BlockPos* position, uint8_t face, bool simulated) {
     const bool built = originalBuildBlock(gameMode, position, face, simulated);
-    if (built && !simulated) ModuleManager::dispatch(&Module::onInteract);
+    if (built && !simulated) ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
     return built;
 }
 
 bool MiningHooks::latestBuildBlockDetour(GameMode* gameMode, const BlockPos* position, uint8_t face, bool simulated, bool extra) {
     const bool built = originalLatestBuildBlock(gameMode, position, face, simulated, extra);
-    if (built && !simulated) ModuleManager::dispatch(&Module::onInteract);
+    if (built && !simulated) ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
     return built;
 }
 
 bool MiningHooks::attackDetour(GameMode* gameMode, Actor* target, const Vec3* hitPosition) {
-    const bool attacked = originalAttack(gameMode, target, hitPosition);
-    if (attacked) ModuleManager::dispatch(&Module::onInteract);
+    const CombatPause::Phase phase = target && target->isEnderCrystal() ? CombatPause::Break : CombatPause::Attack;
+    LocalPlayer* player = Client::getLocalPlayer();
+    const int switchedSlot = ModuleManager::get<Switcher>()->getSlot(player);
+    bool attacked = false;
+    if (switchedSlot >= 0) {
+        HeldSlot held(player);
+        held.setWeapon(switchedSlot, false);
+        held.useWeapon();
+        attacked = originalAttack(gameMode, target, hitPosition);
+    } else
+        attacked = originalAttack(gameMode, target, hitPosition);
+    if (attacked) ModuleManager::dispatch(&Module::onInteract, phase);
     return attacked;
 }
 

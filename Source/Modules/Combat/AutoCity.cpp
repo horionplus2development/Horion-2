@@ -1,15 +1,21 @@
 #include "AutoCity.h"
 
-AutoCity::AutoCity() : Module("AutoCity", "auto mines peoples surrounds", Category::Combat) { worksOnLatest = true; }
+AutoCity::AutoCity() : Module("AutoCity", "auto mines peoples surrounds", Category::Combat) {
+    worksOnLatest = true;
+    holdsFire = add<ToggleSetting>("Hold Fire", true);
+}
 
 void AutoCity::onDisable() {
     cityWall.reset();
     minedBlock.reset();
+    quietTicks = 0;
+    isWallOpen = false;
     setStatus({});
     if (std::exchange(startedMiner, false)) ModuleManager::get<PacketMine>()->setEnabled(false);
 }
 
 void AutoCity::onTick(LocalPlayer* player) {
+    isWallOpen = false;
     ClientInstance* clientInstance = Client::getClientInstance();
     BlockSource* region = clientInstance ? clientInstance->getRegion() : nullptr;
     if (!region || !player->getGameMode() || !player->isAlive() || player->isUsingItem()) return;
@@ -20,6 +26,7 @@ void AutoCity::onTick(LocalPlayer* player) {
     }
     const std::vector<Actor*> enemies = findEnemies(player);
     if (cityWall && !isBeside(region, enemies, *cityWall)) cityWall.reset();
+    isWallOpen = cityWall && BlockPlacer::isOpen(region, *cityWall);
     const std::optional<BlockPos> current = miner->getTarget();
     if (current && current != minedBlock) return;
     for (Actor* enemy : enemies) {
@@ -31,10 +38,18 @@ void AutoCity::onTick(LocalPlayer* player) {
         cityWall = wall;
         minedBlock = isCovered ? cover : *wall;
         if (current != minedBlock) player->getGameMode()->startDestroyBlock(BlockPos(*minedBlock), TopFace);
-        CombatPause::hold(1);
+        miner->pauseCombat(1);
+        holdFire(*miner, *wall);
         return;
     }
     setStatus({});
+}
+
+void AutoCity::holdFire(const PacketMine& miner, const BlockPos& wall) {
+    const std::optional<int> ticksLeft = miner.getTarget() == wall ? miner.getTicksLeft() : std::nullopt;
+    const bool breaksSoon = ticksLeft && *ticksLeft <= QuietTicks;
+    quietTicks = breaksSoon ? quietTicks + 1 : 0;
+    if (holdsFire->value && breaksSoon && quietTicks <= MostQuietTicks) CombatPause::hold(1);
 }
 
 std::vector<Actor*> AutoCity::findEnemies(LocalPlayer* player) const {

@@ -64,6 +64,7 @@ void WizardAutoCrystal::onPlace(LocalPlayer* player, HeldSlot& held) {
 bool WizardAutoCrystal::isMining(GameMode* gameMode) {
     if (!stopWhenMining->value) return false;
     if (gameMode->destroyProgress() > 0.0f) miningPause = MiningPause;
+    if (ModuleManager::get<AutoCity>()->hasOpenWall()) miningPause = 0.0f;
     if (miningPause <= 0.0f) return false;
     miningPause -= PausePerTick;
     return true;

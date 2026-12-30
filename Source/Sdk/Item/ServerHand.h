@@ -12,6 +12,7 @@ public:
     static void rest(LocalPlayer* player);
     static void tick(LocalPlayer* player);
     static void clear();
+    static void release() { ticksLeft = 0; }
     static bool isLocked() { return weaponSlot != UnknownSlot; }
     static int restingSlot(const LocalPlayer* player);
     static bool blocks(Packet& packet);

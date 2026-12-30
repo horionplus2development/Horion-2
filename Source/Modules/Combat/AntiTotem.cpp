@@ -22,12 +22,13 @@ void AntiTotem::onTotemPop(Actor* actor) {
     if (actor->getPosition().distanceTo(player->getPosition()) > DamageMath::CrystalReach) return;
     victimId = actor->getRuntimeId();
     ticksLeft = static_cast<int>(duration->value);
-    if (player->isUsingItem() || CombatPause::isActive()) return;
+    if (player->isUsingItem() || CombatPause::isActive(CombatPause::Attack)) return;
     {
         HeldSlot held(player);
         hit(player, held, actor);
     }
-    if (rushesCrystals->value) ModuleManager::get<CrystalAura>()->rush(player);
+    const bool canRush = !CombatPause::isActive(CombatPause::Break) && !CombatPause::isActive(CombatPause::Place);
+    if (rushesCrystals->value && canRush) ModuleManager::get<CrystalAura>()->rush(player);
     ServerHand::rest(player);
 }
 

@@ -137,7 +137,7 @@ public:
     virtual void onStartMining(GameMode&, const BlockPos&, uint8_t, bool&) {}
     virtual void onBreakSent(LocalPlayer*, const BlockPos&) {}
     virtual void onStopMining(const BlockPos&, bool&) {}
-    virtual void onInteract() {}
+    virtual void onInteract(CombatPause::Phase) {}
     virtual void onKeybind() { setEnabled(!enabled); }
 
     void setEnabled(bool state);
@@ -183,6 +183,7 @@ private:
 #include <Combat/CrystalAura.h>
 #include <Combat/KillAura.h>
 #include <Combat/PistonCrystal.h>
+#include <Combat/Switcher.h>
 #include <Exploit/UwUKek.h>
 #include <Misc/Freecam.h>
 #include <Modules/ModuleManager.h>

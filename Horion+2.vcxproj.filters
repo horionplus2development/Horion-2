@@ -348,6 +348,9 @@
     <ClCompile Include="Source\Modules\Combat\Surround.cpp">
       <Filter>Source\Modules\Combat</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Modules\Combat\Switcher.cpp">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Modules\Combat\WizardAutoCrystal.cpp">
       <Filter>Source\Modules\Combat</Filter>
     </ClCompile>
@@ -1002,6 +1005,9 @@
       <Filter>Source\Modules\Combat</Filter>
     </ClInclude>
     <ClInclude Include="Source\Modules\Combat\Surround.h">
+      <Filter>Source\Modules\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Modules\Combat\Switcher.h">
       <Filter>Source\Modules\Combat</Filter>
     </ClInclude>
     <ClInclude Include="Source\Modules\Combat\WizardAutoCrystal.h">

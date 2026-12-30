@@ -4,6 +4,10 @@ PacketMine::PacketMine() : Module("PacketMine", "Mines a block with packets whil
     worksOnLatest = true;
     speed = add<SliderSetting>("Speed", 1.0f, 0.1f, 2.0f, 0.05f);
     range = add<SliderSetting>("Range", 6.0f, 1.0f, 12.0f, 0.5f);
+    eatStop = add<ToggleSetting>("Eat Stop", true);
+    placeStop = add<ToggleSetting>("Place Stop", true);
+    breakStop = add<ToggleSetting>("Break Stop", true);
+    attackStop = add<ToggleSetting>("Attack Stop", true);
     startColor = add<ColorSetting>("Start Color", 0.0f, 1.0f, 1.0f);
     endColor = add<ColorSetting>("End Color", 0.333f, 1.0f, 1.0f);
     fill = add<SliderSetting>("Fill", 0.15f, 0.0f, 1.0f, 0.05f);
@@ -74,6 +78,7 @@ void PacketMine::reset() {
     target.reset();
     pending.reset();
     progress = 0.0f;
+    progressPerTick = 0.0f;
     awaitingBreak = false;
     confirmTicks = 0;
     retries = 0;
@@ -95,10 +100,30 @@ std::optional<BlockPos> PacketMine::getTarget() const {
     return heldWhileEating ? std::optional(heldWhileEating->position) : std::nullopt;
 }
 
+std::optional<int> PacketMine::getTicksLeft() const {
+    if (!target || progressPerTick <= 0.0f) return std::nullopt;
+    return static_cast<int>(std::ceil((1.0f - progress) / progressPerTick));
+}
+
 bool PacketMine::canMine(LocalPlayer* player, const BlockPos& position) const {
     if (position.toVec3().distanceTo(player->getPosition()) > range->value) return false;
     const Block* block = blockAt(position);
     return block && block->getName() != "bedrock" && !block->isReplaceable();
+}
+
+bool PacketMine::stopsOn(CombatPause::Phase phase) const {
+    if (phase == CombatPause::Attack) return attackStop->value;
+    return phase == CombatPause::Break ? breakStop->value : placeStop->value;
+}
+
+void PacketMine::pauseCombat(int ticks) const {
+    for (const CombatPause::Phase phase : { CombatPause::Attack, CombatPause::Break, CombatPause::Place }) {
+        if (stopsOn(phase)) CombatPause::hold(phase, ticks);
+    }
+}
+
+void PacketMine::pauseAfterBreak(const BlockPos& position) const {
+    if (ModuleManager::get<AutoCity>()->getCityWall() != position) pauseCombat(CombatPauseTicks);
 }
 
 PacketMine::Tool PacketMine::chooseTool(LocalPlayer* player) const {
@@ -166,6 +191,7 @@ void PacketMine::begin(LocalPlayer* player, const Target& wanted) {
     breakBlock(player, BurstCount + 1);
     setDestroyProgress(player, 0.0f);
     progress = 0.0f;
+    progressPerTick = 0.0f;
     awaitConfirmation();
 }
 
@@ -173,8 +199,8 @@ void PacketMine::mine(LocalPlayer* player) {
     if (isTargetGone()) return;
     const Block* block = blockAt(target->position);
     const Tool tool = chooseTool(player);
-    const float advanced = progress + tool.rate * speed->value * speedFactor(block->getName());
-    progress = breaksInstantly(block) ? 1.0f : std::clamp(advanced, 0.0f, 1.0f);
+    progressPerTick = tool.rate * speed->value * speedFactor(block->getName());
+    progress = breaksInstantly(block) ? 1.0f : std::clamp(progress + progressPerTick, 0.0f, 1.0f);
     setDestroyProgress(player, progress);
     showToolToServer(player, tool.slot);
     if (!awaitingBreak) {
@@ -185,10 +211,10 @@ void PacketMine::mine(LocalPlayer* player) {
 }
 
 void PacketMine::finish(LocalPlayer* player) {
-    if (!target || awaitingBreak || watchdogTicks > 0 || player->getItemUseDuration() > 0) return;
+    if (!target || awaitingBreak || watchdogTicks > 0 || (eatStop->value && player->getItemUseDuration() > 0)) return;
     if (const Block* block = blockAt(target->position)) targetRuntimeId = block->getRuntimeId();
     breakBlock(player, BurstCount + 1);
-    CombatPause::hold(CombatPauseTicks);
+    pauseAfterBreak(target->position);
     awaitConfirmation();
 }
 
@@ -196,7 +222,7 @@ void PacketMine::onBroken() {
     const BlockPos position = target->position;
     reset();
     sendStopMining(position);
-    CombatPause::hold(CombatPauseTicks);
+    pauseAfterBreak(position);
 }
 
 void PacketMine::confirmBreak(LocalPlayer* player) {
@@ -234,7 +260,7 @@ void PacketMine::restartLater(const Target& restarted) {
 }
 
 bool PacketMine::pauseWhileEating(LocalPlayer* player) {
-    if (isEating(player)) {
+    if (eatStop->value && isEating(player)) {
         if (target) {
             heldWhileEating = target;
             reset();
@@ -270,14 +296,14 @@ bool PacketMine::advancePending(LocalPlayer* player) {
 
 void PacketMine::onTick(LocalPlayer* player) {
     if (!player->getGameMode()) return;
-    if (usedItem.exchange(false) && !isEating(player)) onInteract();
+    if (usedItem.exchange(false) && !isEating(player)) interrupt();
     if (!pauseWhileEating(player) && !advancePending(player)) {
         if (target) mine(player);
         confirmBreak(player);
     }
     if (const std::optional<BlockPos> mined = getTarget()) {
         MinedBlocks::startOwn(*mined);
-        if (!eating && canMine(player, *mined)) CombatPause::hold(1);
+        if (!eating && canMine(player, *mined)) pauseCombat(1);
     }
     if (!hidesHand()) showHandToServer(player);
     publishProgress(player);
@@ -304,7 +330,11 @@ void PacketMine::onStartMining(GameMode& gameMode, const BlockPos& position, uin
 
 void PacketMine::onStopMining(const BlockPos& position, bool& cancel) { cancel |= !stoppingOldTarget && target && target->position == position; }
 
-void PacketMine::onInteract() {
+void PacketMine::onInteract(CombatPause::Phase phase) {
+    if (stopsOn(phase)) interrupt();
+}
+
+void PacketMine::interrupt() {
     if (eating) return;
     if (pending) {
         restartLater(pending->target);

@@ -6,7 +6,7 @@ KillAura::KillAura() : Module("KillAura", "attack mobs automatically by rusher40
     rotations = add<ModeSetting>("Rotations", std::vector<std::string>{ "None", "Silent", "Strafe" }, SilentRotations);
     lerpSpeed = add<SliderSetting>("Lerp Speed", 1.0f, 0.05f, 1.0f, 0.05f);
     lookAhead = add<SliderSetting>("Look Ahead", 0.0f, 0.0f, 5.0f, 0.1f);
-    range = add<SliderSetting>("Range", 4.0f, 1.0f, 8.0f, 0.1f);
+    range = add<SliderSetting>("Range", 4.0f, 1.0f, 40.0f, 0.1f);
     delay = add<SliderSetting>("Delay", 10.0f, 0.0f, 20.0f, 1.0f);
     autoWeapon = add<ModeSetting>("AutoWeapon", std::vector<std::string>{ "None", "Switch", "Silent" });
     gameModeAttempts = add<SliderSetting>("Gamemode Attempts", 1.0f, 0.0f, 10.0f, 1.0f);
@@ -34,7 +34,11 @@ void KillAura::onAttack(LocalPlayer* player, HeldSlot& held) {
     const bool canSwing = isDue(ticksUntilSwing);
     const bool isReady = player->isAlive() && !player->isUsingItem();
     const PlayerInventory* inventory = player->getInventory();
-    if (inventory && autoWeapon->selected != KeepWeapon) held.setWeapon(inventory->findWeapon(), autoWeapon->selected == SwitchWeapon);
+    const int switchedSlot = ModuleManager::get<Switcher>()->getSlot(player);
+    if (switchedSlot >= 0)
+        held.setWeapon(switchedSlot, false);
+    else if (inventory && autoWeapon->selected != KeepWeapon)
+        held.setWeapon(inventory->findWeapon(), autoWeapon->selected == SwitchWeapon);
     const std::vector<Actor*> targets = isReady ? findTargets(player) : std::vector<Actor*>{};
     if (targets.empty()) {
         forgetTarget();

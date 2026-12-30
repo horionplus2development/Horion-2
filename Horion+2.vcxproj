@@ -160,6 +160,7 @@
     <ClCompile Include="Source\Modules\Combat\KillAura.cpp" />
     <ClCompile Include="Source\Modules\Combat\PistonCrystal.cpp" />
     <ClCompile Include="Source\Modules\Combat\Surround.cpp" />
+    <ClCompile Include="Source\Modules\Combat\Switcher.cpp" />
     <ClCompile Include="Source\Modules\Combat\WizardAutoCrystal.cpp" />
     <ClCompile Include="Source\Modules\Exploit\Bannering.cpp" />
     <ClCompile Include="Source\Modules\Exploit\Blink.cpp" />
@@ -380,6 +381,7 @@
     <ClInclude Include="Source\Modules\Combat\KillAura.h" />
     <ClInclude Include="Source\Modules\Combat\PistonCrystal.h" />
     <ClInclude Include="Source\Modules\Combat\Surround.h" />
+    <ClInclude Include="Source\Modules\Combat\Switcher.h" />
     <ClInclude Include="Source\Modules\Combat\WizardAutoCrystal.h" />
     <ClInclude Include="Source\Modules\Exploit\Bannering.h" />
     <ClInclude Include="Source\Modules\Exploit\Blink.h" />

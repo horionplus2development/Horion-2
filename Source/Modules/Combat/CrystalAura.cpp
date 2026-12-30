@@ -393,12 +393,12 @@ void CrystalAura::breakCrystals(LocalPlayer* player, HeldSlot& held, BlockSource
 void CrystalAura::onCrystalAdded(LocalPlayer* player, BlockSource* region, uint64_t runtimeId, const Vec3& position) {
     std::erase_if(pendingBases, [base = baseOf(position)](const TimedBase& pending) { return pending.base == base; });
     crystals.push_back({ nullptr, runtimeId, position, false });
-    if (!breaks->value || !spawnBreak->value || breakDelay->value > 1.0f || CombatPause::isActive()) return;
+    if (!breaks->value || !spawnBreak->value || breakDelay->value > 1.0f || CombatPause::isActive(CombatPause::Break)) return;
     if (breakingDamage(region, player->getPosition(), crystals.back()) <= 0.0f) return;
     if (!PlayerPackets::sendAttack(player, runtimeId, ServerHand::restingSlot(player))) return;
     crystals.back().isBroken = true;
     if (hitCooldown->value > 0.0f) recentHits.push_back({ runtimeId, currentTick + static_cast<int>(hitCooldown->value) });
-    ModuleManager::dispatch(&Module::onInteract);
+    ModuleManager::dispatch(&Module::onInteract, CombatPause::Break);
 }
 
 void CrystalAura::onCrystalRemoved(LocalPlayer* player, BlockSource* region, uint64_t runtimeId) {
@@ -406,7 +406,7 @@ void CrystalAura::onCrystalRemoved(LocalPlayer* player, BlockSource* region, uin
     if (removed == crystals.end()) return;
     const BlockPos base = baseOf(removed->position);
     crystals.erase(removed);
-    if (!places->value || !instantReplace->value || placeDelay->value > 1.0f || CombatPause::isActive() || !isOwn(base)) return;
+    if (!places->value || !instantReplace->value || placeDelay->value > 1.0f || CombatPause::isActive(CombatPause::Place) || !isOwn(base)) return;
     const Vec3 explosion = crystalPosition(base);
     const Vec3 eyes = player->getPosition();
     if (!isInReach(region, eyes, explosion, explosion.distanceTo(eyes), placeRange->value, placeWallRange->value)) return;
@@ -417,7 +417,7 @@ void CrystalAura::onCrystalRemoved(LocalPlayer* player, BlockSource* region, uin
     const int slot = findCrystalSlot(*player->getInventory(), held);
     if (slot < 0) return;
     held.use(slot, switchMode->selected == NormalSwitch);
-    if (placeCrystal(player, { base, damage, damage }, region->getBlock(base), slot)) ModuleManager::dispatch(&Module::onInteract);
+    if (placeCrystal(player, { base, damage, damage }, region->getBlock(base), slot)) ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
     ServerHand::rest(player);
 }
 
@@ -521,7 +521,7 @@ void CrystalAura::placeCrystals(LocalPlayer* player, HeldSlot& held, BlockSource
     const bool builds = placed.empty() && autoBase->value && canPlaceBase && pendingBases.empty();
     if (placed.empty() && (!builds || !placeBase(player, held, region, slot))) return;
     ticksUntilPlace = static_cast<int>(placeDelay->value);
-    ModuleManager::dispatch(&Module::onInteract);
+    ModuleManager::dispatch(&Module::onInteract, CombatPause::Place);
 }
 
 bool CrystalAura::placeBase(LocalPlayer* player, HeldSlot& held, BlockSource* region, int crystalSlot) {
